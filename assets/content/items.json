@@ -1,0 +1,15 @@
+{
+  "items": [
+    { "id": "dantai", "name": "丹胎", "glyph": "danyao", "category": "材料", "quality": 2, "desc": "未成的丹，尚有温。" },
+    { "id": "canfu", "name": "残符", "glyph": "dadao", "category": "材料", "quality": 1, "desc": "符纹只剩半笔，仍有一线灵性。" },
+    { "id": "gupai", "name": "骨牌", "glyph": "xinjing", "category": "杂项", "quality": 1, "desc": "邪修的信物。带着它，会有人认出来。" },
+    { "id": "zhending", "name": "镇魂钉", "glyph": "xianqi", "category": "法宝", "quality": 2, "desc": "钉上刻着一个「镇」字。" },
+    { "id": "tuopian", "name": "空白拓片", "glyph": "xianfa", "category": "杂项", "quality": 0, "desc": "拓下来的阵纹，在日光下已经散了。" },
+    { "id": "yaocao", "name": "药草", "glyph": "lingcao", "category": "灵草", "quality": 1, "desc": "寻常野药，聊胜于无。" },
+    { "id": "bainiancao", "name": "百年灵草", "glyph": "lingcao", "category": "灵草", "quality": 2, "desc": "根须如玉，药力沉厚。" },
+    { "id": "yanghundan", "name": "养魂丹", "glyph": "danyao", "category": "丹药", "quality": 2, "desc": "温养神魂。连服三日，识海生温。" },
+    { "id": "pobudan", "name": "破境丹", "glyph": "danyao", "category": "丹药", "quality": 3, "desc": "服之，大境成算增三成。败则反噬。" },
+    { "id": "canmap", "name": "残图", "glyph": "xianfa", "category": "杂项", "quality": 1, "desc": "标着三百里外的一个红点。" },
+    { "id": "qingtongchan", "name": "青铜墓铲", "glyph": "xianqi", "category": "本命器", "quality": 1, "desc": "铲上铜绿，是上一世留下的。" }
+  ]
+}

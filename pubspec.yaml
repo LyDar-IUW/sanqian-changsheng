@@ -1,0 +1,28 @@
+name: sanqian_changsheng
+description: 三千长生·叠世录 —— 文字修仙 × 增量放置 × 轮回转生（APK 单机，无 AI 依赖）
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: ">=2.17.0 <3.0.0"
+
+# 刻意零第三方依赖：纯 Flutter SDK + dart:io/dart:convert。
+# 单机、可离线编译、包体可控。
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/content/
+  # 内置宋体子集（GB2312 常用字，2.5MB）。
+  # Android 不保证有衬线中文字体，若不内置，墨线符文的版式会退化成黑体。
+  fonts:
+    - family: InkSerif
+      fonts:
+        - asset: assets/fonts/NotoSerifSC-Regular.ttf

@@ -1,0 +1,12 @@
+{
+  "arts": [
+    { "id": "liandan", "name": "炼丹", "glyph": "danyao", "desc": "丹方 · 火候 · 药性冲突。产出丹药与丹毒。" },
+    { "id": "lianqi_art", "name": "炼器", "glyph": "xianqi", "desc": "图纸 · 材质 · 器魂。产出仙器与法宝。" },
+    { "id": "fulu", "name": "符箓", "glyph": "dadao", "desc": "笔意 · 朱砂 · 灵纹。产出一次性符与阵旗。" },
+    { "id": "zhenfa", "name": "阵法", "glyph": "benyuan", "desc": "阵眼 · 地脉 · 布局。产出洞府增益与禁制。" },
+    { "id": "lingzhi", "name": "灵植", "glyph": "lingcao", "desc": "节气 · 地力 · 嫁接。产出药草，离线生长。" },
+    { "id": "yushou", "name": "御兽", "glyph": "qili", "desc": "亲和 · 兽性 · 血脉。产出灵兽与坐骑。" },
+    { "id": "yidao", "name": "医道", "glyph": "xinjing", "desc": "脉理 · 针法 · 药引。产出疗伤、解毒、续命。" },
+    { "id": "bushi", "name": "卜筮", "glyph": "xianfa", "desc": "卦象 · 天机 · 因果。产出预知与改命，代价极重。" }
+  ]
+}

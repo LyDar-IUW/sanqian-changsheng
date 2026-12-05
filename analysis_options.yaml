@@ -1,0 +1,18 @@
+# 不使用 flutter_lints 包（保持零外部依赖），此处手工声明规则。
+analyzer:
+  exclude:
+    - build/**
+  errors:
+    missing_required_param: error
+    missing_return: error
+
+linter:
+  rules:
+    - always_declare_return_types
+    - avoid_empty_else
+    - avoid_print
+    - prefer_const_constructors
+    - prefer_final_fields
+    - prefer_final_locals
+    - unnecessary_brace_in_string_interps
+    - unnecessary_this
