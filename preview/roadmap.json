@@ -1,0 +1,31 @@
+{
+  "milestones": [
+    { "id": "M0", "name": "设定定稿 · 数值骨架 · 事件引擎 · 符纹图标", "state": "done" },
+    { "id": "M1", "name": "存档 · 离线结算 · 大境突破", "state": "done" },
+    { "id": "M2", "name": "炼丹队列 · 灵田 · 战斗三槽位", "state": "todo" },
+    { "id": "M3", "name": "故人录 · 红尘劫 · 前世墓", "state": "todo" },
+    { "id": "M4", "name": "其余道途 · 内容扩充至 240 事件", "state": "todo" }
+  ],
+  "modules": [
+    { "group": "核心", "name": "40 小境 + 基准曲线", "state": "done", "path": "lib/core/realm.dart · balance.dart" },
+    { "group": "核心", "name": "确定性随机（可复现）", "state": "done", "path": "lib/core/rng.dart" },
+    { "group": "核心", "name": "模拟器 tick(state, days)", "state": "done", "path": "lib/core/sim.dart" },
+    { "group": "核心", "name": "心境四出口", "state": "done", "path": "lib/core/mind.dart" },
+    { "group": "存档", "name": "存档信封 + 校验 + 坏档兜底", "state": "done", "path": "lib/core/save.dart" },
+    { "group": "存档", "name": "离线结算（真实时间封顶 12h）", "state": "done", "path": "lib/core/offline.dart" },
+    { "group": "存档", "name": "自动存档 + 前后台生命周期", "state": "done", "path": "lib/ui/screens/home_screen.dart" },
+    { "group": "内容", "name": "事件引擎（条件/权重/词库/检定）", "state": "done", "path": "lib/engine/event_engine.dart" },
+    { "group": "内容", "name": "内容包 JSON", "state": "wip", "path": "assets/content/*.json", "note": "10 模板 / 30 分支，目标 240" },
+    { "group": "内容", "name": "炼丹 · 炼器 · 灵植", "state": "todo", "path": "—" },
+    { "group": "内容", "name": "故人录 · 红尘劫", "state": "todo", "path": "—" },
+    { "group": "玩法", "name": "大境突破（玩家决策）", "state": "done", "path": "lib/game/controller.dart" },
+    { "group": "玩法", "name": "转生（遗产继承）", "state": "done", "path": "lib/game/controller.dart" },
+    { "group": "玩法", "name": "战斗三槽位", "state": "todo", "path": "—" },
+    { "group": "玩法", "name": "地图与游历", "state": "todo", "path": "—" },
+    { "group": "美术", "name": "墨线符纹（12 形 · 5 阶）", "state": "done", "path": "lib/ui/glyph/glyphs.dart" },
+    { "group": "美术", "name": "宣纸主题 + 内置宋体子集", "state": "done", "path": "lib/ui/theme/ink.dart" },
+    { "group": "美术", "name": "图鉴（美术规范的可执行版）", "state": "done", "path": "lib/ui/screens/gallery_screen.dart" },
+    { "group": "界面", "name": "主界面 · 事件卡 · 百艺页", "state": "done", "path": "lib/ui/screens/" },
+    { "group": "界面", "name": "岁月流转（离线账单）", "state": "done", "path": "lib/ui/screens/offline_sheet.dart" }
+  ]
+}

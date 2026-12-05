@@ -6,11 +6,12 @@ version: 0.1.0+1
 environment:
   sdk: ">=2.17.0 <3.0.0"
 
-# 刻意零第三方依赖：纯 Flutter SDK + dart:io/dart:convert。
-# 单机、可离线编译、包体可控。
+# 只引入一个官方插件 path_provider（取应用私有目录，用于存档）。
+# 其余全部用 Flutter SDK 自带能力：dart:io / dart:convert / CustomPainter。
 dependencies:
   flutter:
     sdk: flutter
+  path_provider: ^2.0.11
 
 dev_dependencies:
   flutter_test:

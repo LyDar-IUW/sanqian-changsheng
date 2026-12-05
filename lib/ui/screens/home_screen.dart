@@ -4,12 +4,15 @@ import 'package:flutter/material.dart';
 
 import '../../core/mind.dart';
 import '../../core/realm.dart';
+import '../../core/offline.dart';
 import '../../engine/event_engine.dart';
 import '../../game/controller.dart';
 import '../theme/ink.dart';
 import '../widgets/attr_row.dart';
 import 'arts_screen.dart';
 import 'event_sheet.dart';
+import 'gallery_screen.dart';
+import 'offline_sheet.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({Key? key, required this.controller}) : super(key: key);
@@ -20,22 +23,54 @@ class HomeScreen extends StatefulWidget {
   State<HomeScreen> createState() => _HomeScreenState();
 }
 
-class _HomeScreenState extends State<HomeScreen> {
+class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   Timer? _timer;
+  int _ticks = 0;
 
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     // 固定步长推进：250ms 一次，1× 档约 3 修仙日。
     _timer = Timer.periodic(const Duration(milliseconds: 250), (_) {
       final int d = (3 * widget.controller.state.speed);
       widget.controller.advance(d);
+      // 每 20 秒自动存档一次
+      _ticks++;
+      if (_ticks % 80 == 0) {
+        widget.controller.save();
+      }
+    });
+
+    // 首帧后弹出离线账单
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      final OfflineReport? r = widget.controller.pendingOffline;
+      if (r != null && r.meaningful) {
+        widget.controller.pendingOffline = null;
+        showOfflineSheet(context, r);
+      }
     });
   }
 
   @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.paused || state == AppLifecycleState.inactive) {
+      widget.controller.save();
+    } else if (state == AppLifecycleState.resumed) {
+      widget.controller.settleOffline().then((OfflineReport r) {
+        if (!mounted) return;
+        if (r.meaningful) showOfflineSheet(context, r);
+        widget.controller.save();
+      });
+    }
+  }
+
+  @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _timer?.cancel();
+    widget.controller.save();
     super.dispose();
   }
 
@@ -123,13 +158,26 @@ class _HomeScreenState extends State<HomeScreen> {
             ],
           ),
           if (edge) ...<Widget>[
-            const SizedBox(height: 8),
+            const SizedBox(height: 10),
             Row(
               children: <Widget>[
                 Expanded(
                   child: Text(
-                    '大境在望。成算 ${c.breakChanceText}，可否，由你定。',
+                    '大境在望。成算 ${c.breakChanceText}${c.state.bag['pobudan'] != null ? '（含破境丹 +30%）' : ''}。',
                     style: Palette.serif(11.5, color: Palette.red, height: 1.5),
+                  ),
+                ),
+                const SizedBox(width: 10),
+                GestureDetector(
+                  onTap: () => _breakthrough(),
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+                    decoration: BoxDecoration(
+                      color: Palette.red,
+                      border: Border.all(color: Palette.red),
+                    ),
+                    child: Text('破 境',
+                        style: Palette.serif(12, color: Palette.paper, height: 1.2)),
                   ),
                 ),
               ],
@@ -315,7 +363,15 @@ class _HomeScreenState extends State<HomeScreen> {
               ));
             }),
           ),
-          const SizedBox(width: 10),
+          const SizedBox(width: 8),
+          Expanded(
+            child: _btn('图 鉴', onTap: () {
+              Navigator.of(context).push(MaterialPageRoute<void>(
+                builder: (BuildContext _) => GalleryScreen(controller: c),
+              ));
+            }),
+          ),
+          const SizedBox(width: 8),
           Expanded(
             child: _btn(
               '转 生',
@@ -367,6 +423,31 @@ class _HomeScreenState extends State<HomeScreen> {
     c.state.clampAll();
     c.refresh();
     await showEventSheet(context, c, inst);
+  }
+
+  Future<void> _breakthrough() async {
+    final bool ok = c.attemptBreakthrough();
+    await showDialog<void>(
+      context: context,
+      builder: (BuildContext ctx) => AlertDialog(
+        backgroundColor: Palette.paper2,
+        shape: const RoundedRectangleBorder(),
+        title: Text(ok ? '破 境' : '功 败',
+            style: Palette.serif(16, color: ok ? Palette.jade : Palette.red)),
+        content: Text(
+          ok
+              ? '瓶颈应声而开。你在${c.state.realmName}，仙力与法力尽数回满。'
+              : '气机逆冲，道基受损。修为折半，仙力重创，心魔趁虚而入。',
+          style: Palette.serif(12.5, color: Palette.ink2, height: 1.9),
+        ),
+        actions: <Widget>[
+          TextButton(
+            onPressed: () => Navigator.pop(ctx),
+            child: Text('知道了', style: Palette.serif(12.5, color: Palette.muted)),
+          ),
+        ],
+      ),
+    );
   }
 
   Future<void> _reincarnate() async {

@@ -1,5 +1,9 @@
-import 'package:flutter/material.dart';
+import 'dart:io';
 
+import 'package:flutter/material.dart';
+import 'package:path_provider/path_provider.dart';
+
+import 'core/save.dart';
 import 'data/content.dart';
 import 'game/controller.dart';
 import 'ui/screens/home_screen.dart';
@@ -19,6 +23,7 @@ class SanqianApp extends StatelessWidget {
   }
 }
 
+/// 启动：载入内容 → 建档 → 读档 → 结算离线。
 class _Boot extends StatefulWidget {
   const _Boot({Key? key}) : super(key: key);
 
@@ -27,26 +32,47 @@ class _Boot extends StatefulWidget {
 }
 
 class _BootState extends State<_Boot> {
-  late final Future<Content> _future;
-  GameController? _controller;
+  late final Future<GameController> _future;
 
   @override
   void initState() {
     super.initState();
-    _future = Content.load();
+    _future = _prepare();
+  }
+
+  Future<GameController> _prepare() async {
+    final Content content = await Content.load();
+
+    // Web 预览没有应用私有目录，退化为内存存档，保证能跑起来。
+    SaveStore store;
+    try {
+      final Directory dir = await getApplicationDocumentsDirectory();
+      store = FileSaveStore(dir);
+    } catch (_) {
+      store = MemorySaveStore();
+    }
+
+    final GameController c = GameController(content: content, store: store);
+    final bool loaded = await c.load();
+    if (loaded) {
+      c.pendingOffline = await c.settleOffline();
+      await c.save();
+    }
+    return c;
   }
 
   @override
   Widget build(BuildContext context) {
-    return FutureBuilder<Content>(
+    return FutureBuilder<GameController>(
       future: _future,
-      builder: (BuildContext ctx, AsyncSnapshot<Content> snap) {
+      builder: (BuildContext ctx, AsyncSnapshot<GameController> snap) {
         if (snap.hasError) {
           return Scaffold(
             body: Center(
               child: Padding(
                 padding: const EdgeInsets.all(24),
-                child: Text('内容载入失败\n${snap.error}', style: Palette.serif(14, color: Palette.red)),
+                child: Text('启动失败\n${snap.error}',
+                    style: Palette.serif(14, color: Palette.red)),
               ),
             ),
           );
@@ -62,8 +88,7 @@ class _BootState extends State<_Boot> {
             ),
           );
         }
-        _controller ??= GameController(content: snap.data!);
-        return HomeScreen(controller: _controller!);
+        return HomeScreen(controller: snap.data!);
       },
     );
   }
